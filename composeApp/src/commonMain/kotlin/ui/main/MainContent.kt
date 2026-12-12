@@ -4,6 +4,7 @@ import PathInput
 import alpha
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -36,6 +37,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import commonui.PrimaryTextButton
@@ -48,6 +50,7 @@ import ui.calendar.CustomCalendarBottomSheet
 import ui.calendar.CustomCalendarDialog
 import ui.calendar.CustomCalendarDialogBuiltIn
 import ui.calendar.CustomCalendarPagerDialog
+import ui.image.UrlImage
 
 data class MainContentUIState(
     val pathInput: PathInput,
@@ -105,6 +108,35 @@ fun MainContent(state: MainContentUIState, onAction: (MainAction) -> Unit) {
                         .background(MaterialTheme.colorScheme.background),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
+
+                    if (true) {
+
+                        var shown by remember {
+                            mutableStateOf(false)
+                        }
+                        PrimaryTextButton(
+                            text = if (shown) "Hide" else "Show",
+                            onClick = {
+                                shown = !shown
+                            }
+                        )
+
+                        if (shown) {
+                            Box(modifier = Modifier.size(220.dp).background(Color.Red), contentAlignment = Alignment.Center) {
+                                UrlImage(
+                                    url = "https://rok-ecmr-test-private.s3.us-east-2.amazonaws.com/S3_CMR_34_PackingList_1_1734774110720_image.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20250118T071054Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604800&X-Amz-Credential=AKIAQ3EGQXEOXVKLAUVE%2F20250118%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Signature=60c75372edf7210416e8c0f9aa49e899a7af7613d1a2c454c00c76ff19f55e8b",
+//                                    url = "https://picsum.photos/200/300",
+                                    modifier = Modifier.size(200.dp)
+                                )
+                            }
+                        } else {
+                            Box(modifier = Modifier.size(220.dp).background(Color.Blue))
+                        }
+
+                        return@Column
+                    }
+
+
                     var confirmed: Boolean by remember { mutableStateOf(false) }
                     var singleSelection: Boolean by remember { mutableStateOf(false) }
 
@@ -131,7 +163,7 @@ fun MainContent(state: MainContentUIState, onAction: (MainAction) -> Unit) {
                                 .background(MaterialTheme.colorScheme.surface),
                             horizontalArrangement = Arrangement.Center
                         ) {
-                            PrimaryTextButton("Confirm1") {
+                            PrimaryTextButton("Confirm") {
                                 bottomSheetState.close()
                                 confirmed = true
                             }

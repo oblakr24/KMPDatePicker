@@ -4,6 +4,8 @@ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.targets.js.dsl.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
+import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnLockMismatchReport
+import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootExtension
 import java.io.FileInputStream
 import java.util.Properties
 
@@ -71,6 +73,10 @@ kotlin {
             
             // Coroutines
             implementation(libs.kotlinx.coroutines.core)
+
+            // Coil
+            implementation(libs.coil)
+            implementation(libs.coil.compose.core)
             
             implementation(libs.kotlinx.datetime)
             
@@ -82,6 +88,9 @@ kotlin {
 
         wasmJsMain.dependencies {
             implementation(libs.kotlinx.coroutines.core.wasm.js)
+
+            implementation(libs.coil.network.ktor3.wasm.js)
+            implementation("org.jetbrains.kotlinx:kotlinx-browser:0.3")
         }
     }
 }
@@ -243,4 +252,12 @@ tasks.register<Copy>("prepareWasmPage") {
         }
         mkdir(targetDir)
     }
+}
+
+// Workaround for https://kotlinlang.org/docs/js-project-setup.html#reporting-that-yarn-lock-has-been-updated
+rootProject.plugins.withType(org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin::class.java) {
+    rootProject.the<YarnRootExtension>().yarnLockMismatchReport =
+        YarnLockMismatchReport.WARNING // NONE | FAIL
+    rootProject.the<YarnRootExtension>().reportNewYarnLock = false // true
+    rootProject.the<YarnRootExtension>().yarnLockAutoReplace = false // true
 }
